@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Album</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+    }
+    .album-container {
+      position: relative;
+      width: 90%;
+      max-width: 500px;
+      height: 70%;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease-in-out;
+    }
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      background: rgba(255, 192, 203, 0.8);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav.left { left: 10px; }
+    .nav.right { right: 10px; }
+
+    /* Play button */
+    #playBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 18px;
+      background: pink;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    #playBtn:hover {
+      background: hotpink;
+    }
+  </style>
+</head>
+<body>
+  <div class="album-container">
+    <div class="slides" id="slides">
+      <img src="PIC 1.jpg" alt="Sweet Memory 1">
+      <img src="PIC 2.jpg" alt="Sweet Memory 2">
+      <img src="PIC 3.jpg" alt="Sweet Memory 3">
+      <img src="PIC 4.jpg" alt="Sweet Memory 4">
+    </div>
+    <button class="nav left" onclick="prevSlide()">❮</button>
+    <button class="nav right" onclick="nextSlide()">❯</button>
+  </div>
+
+  <!-- Play Button -->
+  <button id="playBtn">🎵 Play ILYSB</button>
+
+  <!-- Music -->
+  <audio id="bgMusic">
+    <source src="LANY - ILYSB (Official Lyric Video).mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let index = 0;
+    const slides = document.getElementById("slides");
+    const total = slides.children.length;
+
+    function showSlide(i) {
+      index = (i + total) % total;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+    function nextSlide() { showSlide(index + 1); }
+    function prevSlide() { showSlide(index - 1); }
+
+    // Play button function
+    const playBtn = document.getElementById("playBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    let playing = false;
+
+    playBtn.addEventListener("click", () => {
+      if (!playing) {
+        bgMusic.play();
+        playBtn.textContent = "⏸ Pause ILYSB";
+        playing = true;
+      } else {
+        bgMusic.pause();
+        playBtn.textContent = "🎵 Play ILYSB";
+        playing = false;
+      }
+    });
+  </script>
+</body>
+</html>

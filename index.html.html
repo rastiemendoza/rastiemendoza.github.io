@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Date Invite 💕</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 50px;
+      color: #333;
+      overflow: hidden;
+    }
+    .card {
+      position: relative;
+      z-index: 10;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      color: #e75480;
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      color: #e75480;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .time-options {
+      margin-top: 20px;
+    }
+    button {
+      background: #e75480;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      margin: 10px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #d64571;
+    }
+    .response {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #444;
+    }
+    .link {
+      display: inline-block;
+      margin-top: 25px;
+      font-size: 16px;
+      text-decoration: none;
+      color: #e75480;
+      font-weight: bold;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts container -->
+  <div id="hearts-container"></div>
+
+  <div class="card">
+    <h1>Hey Scottie! 😘❤️💕</h1>
+    <h2>You are invited to a special <strong>birthday date</strong> with me 🎂✨</h2>
+
+    <p>I can’t wait to celebrate with you, mahal! 💖<br>
+    Please choose your preferred time below:</p>
+
+    <div class="time-options">
+      <button onclick="chooseTime('9:00 PM - 10:00 PM')">9:00 PM - 10:00 PM</button>
+      <button onclick="chooseTime('10:00 PM - 11:00 PM')">10:00 PM - 11:00 PM</button>
+    </div>
+
+    <div class="response" id="response"></div>
+
+    <a href="letter.html" class="link">💌 Click here for my letter</a>
+  </div>
+
+  <script>
+    function chooseTime(time) {
+      document.getElementById('response').innerHTML = 
+        "Yay! 💕 You chose <strong>" + time + "</strong>. <br>Can’t wait to see you, mahal!";
+    }
+
+    // Generate floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s"; 
+      document.getElementById("hearts-container").appendChild(heart);
+
+      setTimeout(() => { heart.remove(); }, 6000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
